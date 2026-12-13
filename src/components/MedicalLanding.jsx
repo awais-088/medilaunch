@@ -8,6 +8,16 @@ import siteData from "@/data/siteData";
 import styles from "./MedicalLanding.module.css";
 
 import {
+  Brain,
+  Baby,
+  Bone,
+  Eye,
+  Ear,
+  Wind,
+  Droplets,
+  Scan,
+  Smile,
+  Venus,
   ArrowRight,
   ArrowUpRight,
   Activity,
@@ -30,6 +40,27 @@ const iconMap = {
   consultation: Stethoscope,
   health: HeartPulse,
   care: Activity,
+};
+
+const specialtyIconMap = {
+  general: Stethoscope,
+  cardiology: HeartPulse,
+  dentistry: Smile,
+  gastroenterology: Activity,
+  dermatology: Sparkles,
+  radiology: Scan,
+  neurology: Brain,
+  pediatrics: Baby,
+  orthopedics: Bone,
+  gynecology: Venus,
+  ophthalmology: Eye,
+  ent: Ear,
+  pulmonology: Wind,
+  urology: Droplets,
+  endocrinology: Activity,
+  nephrology: Activity,
+  oncology: ShieldCheck,
+  psychiatry: Brain,
 };
 
 // ANIMATION VARIANTS
@@ -103,7 +134,7 @@ export default function MedicalLanding() {
     theme,
     animations,
   } = siteData;
-
+  const SpecialtyIcon = specialtyIconMap[doctor.specialtyKey] || Stethoscope;
   const animation = createAnimations(reduceMotion);
 
   const motionEnabled = animations?.enabled !== false && !reduceMotion;
@@ -246,8 +277,11 @@ export default function MedicalLanding() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-          <MedicalScene className={styles.threeScene} />
-
+          <MedicalScene
+            className={styles.threeScene}
+            specialty={doctor.specialtyKey}
+            color={theme.secondary}
+          />
           <motion.div
             className={styles.sceneIcon}
             animate={
@@ -259,7 +293,7 @@ export default function MedicalLanding() {
               ease: "easeInOut",
             }}
           >
-            <HeartPulse size={88} strokeWidth={1.1} />
+            <SpecialtyIcon size={88} strokeWidth={1.1} />{" "}
           </motion.div>
 
           {/* FLOATING CARD 1 */}
