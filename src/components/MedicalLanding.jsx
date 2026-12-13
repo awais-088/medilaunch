@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import AppointmentForm from "./AppointmentForm";
+import ClinicMap from "./ClinicMap";
 import MedicalScene from "./MedicalScene";
 import siteData from "@/data/siteData";
 import styles from "./MedicalLanding.module.css";
@@ -42,6 +43,7 @@ const iconMap = {
   care: Activity,
 };
 
+// SPECIALTY ICONS
 const specialtyIconMap = {
   general: Stethoscope,
   cardiology: HeartPulse,
@@ -134,31 +136,44 @@ export default function MedicalLanding() {
     theme,
     animations,
   } = siteData;
+
   const SpecialtyIcon = specialtyIconMap[doctor.specialtyKey] || Stethoscope;
+
   const animation = createAnimations(reduceMotion);
 
   const motionEnabled = animations?.enabled !== false && !reduceMotion;
 
-  const whatsappLink = `https://wa.me/${
-    clinic.whatsapp
-  }?text=${encodeURIComponent(
+  // WHATSAPP LINK
+  const whatsappNumber = clinic.whatsapp?.replace(/\D/g, "");
+
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     `Assalam-o-Alaikum, I would like to request an appointment with ${doctor.name}.`,
   )}`;
 
+  // CONTACT LINKS
   const phoneLink = `tel:${clinic.phone}`;
-
   const emailLink = `mailto:${clinic.email}`;
+
+  // APPOINTMENT FORM ANCHOR
+  const appointmentLink = "#appointment";
+
+  // GOOGLE MAPS DIRECTIONS LINK
+  const mapLocation = clinic.mapQuery || clinic.address || clinic.name;
 
   const mapLink =
     clinic.mapUrl ||
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      clinic.address,
+    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      mapLocation,
     )}`;
 
+  // SCROLL ANIMATIONS
   const reveal = {
     initial: motionEnabled ? "hidden" : "visible",
     whileInView: "visible",
-    viewport: { once: true, amount: 0.15 },
+    viewport: {
+      once: true,
+      amount: 0.15,
+    },
   };
 
   return (
@@ -190,22 +205,19 @@ export default function MedicalLanding() {
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#contact">Contact</a>
+          <a href="#location">Location</a>
         </nav>
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.navButton}
-        >
+        {/* NAVIGATION APPOINTMENT BUTTON */}
+        <a href={appointmentLink} className={styles.navButton}>
           Book Appointment
           <ArrowUpRight size={17} />
         </a>
 
         <a
-          href="#contact"
+          href="#appointment"
           className={styles.mobileMenu}
-          aria-label="Go to contact"
+          aria-label="Go to appointment form"
         >
           <Menu size={24} />
         </a>
@@ -242,12 +254,8 @@ export default function MedicalLanding() {
               className={styles.heroActions}
               variants={animation.fadeUp}
             >
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.primaryButton}
-              >
+              {/* HERO BUTTON GOES TO APPOINTMENT FORM */}
+              <a href={appointmentLink} className={styles.primaryButton}>
                 {hero.primaryButton}
                 <ArrowUpRight size={18} />
               </a>
@@ -275,17 +283,26 @@ export default function MedicalLanding() {
           className={styles.visualArea}
           initial={motionEnabled ? { opacity: 0, scale: 0.85 } : false}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
+          transition={{
+            duration: 1,
+            delay: 0.2,
+          }}
         >
           <MedicalScene
             className={styles.threeScene}
             specialty={doctor.specialtyKey}
             color={theme.secondary}
           />
+
           <motion.div
             className={styles.sceneIcon}
             animate={
-              motionEnabled ? { y: [0, -9, 0], scale: [1, 1.04, 1] } : {}
+              motionEnabled
+                ? {
+                    y: [0, -9, 0],
+                    scale: [1, 1.04, 1],
+                  }
+                : {}
             }
             transition={{
               duration: 4,
@@ -293,7 +310,7 @@ export default function MedicalLanding() {
               ease: "easeInOut",
             }}
           >
-            <SpecialtyIcon size={88} strokeWidth={1.1} />{" "}
+            <SpecialtyIcon size={88} strokeWidth={1.1} />
           </motion.div>
 
           {/* FLOATING CARD 1 */}
@@ -451,10 +468,11 @@ export default function MedicalLanding() {
               </div>
             )}
 
+            {/* DIRECT WHATSAPP CONTACT */}
             <a
               href={whatsappLink}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.textLink}
             >
               Contact the clinic
@@ -489,7 +507,10 @@ export default function MedicalLanding() {
           className={styles.serviceGrid}
           initial={motionEnabled ? "hidden" : "visible"}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{
+            once: true,
+            amount: 0.1,
+          }}
           variants={animation.stagger}
         >
           {services.map((service, index) => {
@@ -533,7 +554,7 @@ export default function MedicalLanding() {
                 <a
                   href={whatsappLink}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={`Ask about ${service.title}`}
                 >
                   <span>Learn more</span>
@@ -546,18 +567,14 @@ export default function MedicalLanding() {
       </section>
 
       {/* =================================
-          APPOINTMENT CTA
+          APPOINTMENT BOOKING
       ================================= */}
-
-      {/* =================================
-    APPOINTMENT BOOKING
-================================= */}
 
       <AppointmentForm doctor={doctor} clinic={clinic} theme={theme} />
 
       {/* =================================
-    CONTACT SECTION
-================================= */}
+          CONTACT SECTION
+      ================================= */}
 
       <section className={styles.contact} id="contact">
         <motion.div
@@ -573,12 +590,8 @@ export default function MedicalLanding() {
 
           <p>{contact.description}</p>
 
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.primaryButton}
-          >
+          {/* CONTACT BUTTON GOES TO APPOINTMENT FORM */}
+          <a href={appointmentLink} className={styles.primaryButton}>
             <CalendarDays size={19} />
             {contact.button}
             <ArrowUpRight size={18} />
@@ -600,7 +613,7 @@ export default function MedicalLanding() {
             <span>{clinic.email}</span>
           </a>
 
-          <a href={mapLink} target="_blank" rel="noreferrer">
+          <a href={mapLink} target="_blank" rel="noopener noreferrer">
             <MapPin />
             <span>{clinic.address}</span>
           </a>
@@ -611,6 +624,12 @@ export default function MedicalLanding() {
           </div>
         </motion.div>
       </section>
+
+      {/* =================================
+          CLINIC LOCATION MAP
+      ================================= */}
+
+      <ClinicMap clinic={clinic} theme={theme} />
 
       {/* =================================
           FOOTER
@@ -631,7 +650,8 @@ export default function MedicalLanding() {
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
+          <a href="#appointment">Appointment</a>
+          <a href="#location">Location</a>
         </div>
 
         <span>Copyright 2026 {siteData.brandName}. All rights reserved.</span>

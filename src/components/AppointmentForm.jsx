@@ -53,9 +53,7 @@ Assalam-o-Alaikum!
 I would like to request an appointment.
 
 Doctor: ${doctor.name}
-Specialty: ${doctor.specialty}
-Clinic: ${clinic.name}
-Clinic Address: ${clinic.address}
+
 
 Patient Name: ${form.patientName.trim()}
 Phone Number: ${form.phone.trim()}

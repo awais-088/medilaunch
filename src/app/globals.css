@@ -34,3 +34,7 @@ a {
   background: #b6f3e9;
   color: #123b52;
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}

@@ -799,12 +799,14 @@ const clinic = {
 
   timings: "Monday - Saturday | 4 PM - 9 PM",
 
-  phone: "+923000000000",
+  phone: "+923431409700",
 
   email: "hello@example.com",
 
-  whatsapp: "923000000000",
+  whatsapp: "923431409700",
 
+  mapQuery: "Your actual clinic name, street address, Lahore, Pakistan",
+  mapEmbedUrl: "",
   mapUrl: "",
 };
 
