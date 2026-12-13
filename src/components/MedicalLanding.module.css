@@ -833,3 +833,254 @@
     transform: none;
   }
 }
+
+/* =========================================
+   MEDILAUNCH — PROFILE & ANIMATION UPGRADE
+========================================= */
+
+/* DOCTOR PROFILE INTRO */
+
+.profileIntro {
+  max-width: 650px;
+  margin-top: 18px;
+  color: #70838c;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* DOCTOR PHOTO CONTAINER */
+
+.doctorVisual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 350px;
+  background:
+    radial-gradient(circle at 50% 35%, #d9f8f0, transparent 60%), #eaf5f5;
+}
+
+.doctorImage {
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.7s ease;
+}
+
+.doctorVisual:hover .doctorImage {
+  transform: scale(1.045);
+}
+
+.doctorVisualIcon {
+  position: relative;
+  z-index: 1;
+}
+
+.doctorPhotoLabel {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.doctorPhotoLabel span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--primary);
+}
+
+/* PROFILE INFORMATION */
+
+.profileExtra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #59717d;
+  font-size: 13px;
+  margin: 18px 0;
+}
+
+.profileExtra svg,
+.profileList svg {
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+
+.profileList {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 22px 0;
+  color: #59717d;
+  font-size: 13px;
+}
+
+.profileList strong {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.profileList span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* SERVICE ICON CONTAINER */
+
+.serviceIcon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e5f8f4;
+  color: var(--secondary);
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.serviceCard:hover .serviceIcon {
+  transform: rotate(-8deg) scale(1.1);
+  background: var(--accent);
+}
+
+.serviceCard > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* CONTACT LINKS */
+
+.contactDetails a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #d7e7e9;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contactDetails a:hover {
+  color: #68dfce;
+}
+
+.contactDetails a svg {
+  color: #68dfce;
+  flex-shrink: 0;
+}
+
+/* FOOTER NAVIGATION */
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footerLinks a {
+  text-decoration: none;
+  font-size: 12px;
+  color: #81959d;
+  transition: color 0.25s ease;
+}
+
+.footerLinks a:hover {
+  color: var(--secondary);
+}
+
+/* PREMIUM INTERACTION EFFECTS */
+
+.textLink,
+.secondaryButton,
+.navButton,
+.primaryButton {
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.primaryButton:hover {
+  box-shadow: 0 12px 30px #123b5228;
+}
+
+.doctorCard {
+  transition: box-shadow 0.4s ease;
+}
+
+.doctorCard:hover {
+  box-shadow: 0 25px 80px #123b5215;
+}
+
+/* MOBILE PROFILE */
+
+@media (max-width: 768px) {
+  .doctorVisual {
+    min-height: 280px;
+  }
+
+  .profileIntro {
+    font-size: 14px;
+  }
+
+  .footerLinks {
+    gap: 16px;
+  }
+
+  .contactDetails a,
+  .contactDetails div {
+    align-items: flex-start;
+    line-height: 1.7;
+  }
+
+  .serviceCard {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .doctorVisual {
+    min-height: 230px;
+  }
+
+  .doctorPhotoLabel {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .footerLinks {
+    gap: 12px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .doctorImage,
+  .serviceIcon,
+  .doctorCard,
+  .footerLinks a {
+    transition: none;
+  }
+
+  .doctorVisual:hover .doctorImage,
+  .serviceCard:hover .serviceIcon {
+    transform: none;
+  }
+}

@@ -1,6 +1,12 @@
 "use client";
+
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+
 import MedicalScene from "./MedicalScene";
-import { motion } from "framer-motion";
+import siteData from "@/data/siteData";
+import styles from "./MedicalLanding.module.css";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,28 +20,115 @@ import {
   ShieldCheck,
   Sparkles,
   Menu,
+  Mail,
+  Globe,
+  CheckCircle2,
 } from "lucide-react";
 
-import siteData from "@/data/siteData";
-import styles from "./MedicalLanding.module.css";
-
+// SERVICE ICONS
 const iconMap = {
   consultation: Stethoscope,
   health: HeartPulse,
   care: Activity,
 };
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
+// ANIMATION VARIANTS
+const createAnimations = (reduceMotion) => ({
+  fadeUp: {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 35,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.75,
+        ease: "easeOut",
+      },
+    },
+  },
+
+  fadeLeft: {
+    hidden: {
+      opacity: 0,
+      x: reduceMotion ? 0 : -35,
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.75,
+        ease: "easeOut",
+      },
+    },
+  },
+
+  fadeRight: {
+    hidden: {
+      opacity: 0,
+      x: reduceMotion ? 0 : 35,
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.75,
+        ease: "easeOut",
+      },
+    },
+  },
+
+  stagger: {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.13,
+      },
+    },
+  },
+});
 
 export default function MedicalLanding() {
-  const { doctor, clinic, hero, services, theme } = siteData;
+  const reduceMotion = useReducedMotion();
 
-  const whatsappLink = `https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(
+  const {
+    doctor,
+    clinic,
+    hero,
+    profile,
+    services,
+    servicesSection,
+    contact,
+    theme,
+    animations,
+  } = siteData;
+
+  const animation = createAnimations(reduceMotion);
+
+  const motionEnabled = animations?.enabled !== false && !reduceMotion;
+
+  const whatsappLink = `https://wa.me/${
+    clinic.whatsapp
+  }?text=${encodeURIComponent(
     `Assalam-o-Alaikum, I would like to request an appointment with ${doctor.name}.`,
   )}`;
+
+  const phoneLink = `tel:${clinic.phone}`;
+
+  const emailLink = `mailto:${clinic.email}`;
+
+  const mapLink =
+    clinic.mapUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      clinic.address,
+    )}`;
+
+  const reveal = {
+    initial: motionEnabled ? "hidden" : "visible",
+    whileInView: "visible",
+    viewport: { once: true, amount: 0.15 },
+  };
 
   return (
     <main
@@ -44,14 +137,19 @@ export default function MedicalLanding() {
         "--primary": theme.primary,
         "--secondary": theme.secondary,
         "--accent": theme.accent,
+        "--background": theme.background,
       }}
     >
-      {/* NAVIGATION */}
+      {/* =================================
+          NAVIGATION
+      ================================= */}
+
       <header className={styles.navbar}>
         <a href="#home" className={styles.logo}>
           <span className={styles.logoIcon}>
             <HeartPulse size={22} />
           </span>
+
           {siteData.brandName}
         </a>
 
@@ -68,7 +166,8 @@ export default function MedicalLanding() {
           rel="noreferrer"
           className={styles.navButton}
         >
-          Book Appointment <ArrowUpRight size={17} />
+          Book Appointment
+          <ArrowUpRight size={17} />
         </a>
 
         <a
@@ -80,25 +179,37 @@ export default function MedicalLanding() {
         </a>
       </header>
 
-      {/* HERO SECTION */}
+      {/* =================================
+          HERO SECTION
+      ================================= */}
+
       <section className={styles.hero} id="home">
         <div className={styles.heroContent}>
           <motion.div
-            initial="hidden"
+            initial={motionEnabled ? "hidden" : "visible"}
             animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
+            variants={animation.stagger}
           >
-            <div className={styles.eyebrow}>
+            <motion.div className={styles.eyebrow} variants={animation.fadeUp}>
               <Sparkles size={15} />
               {hero.eyebrow}
-            </div>
+            </motion.div>
 
-            <h1>{hero.heading}</h1>
+            <motion.h1 variants={animation.fadeUp}>
+              {hero.heading} <span>{hero.highlight}</span>
+            </motion.h1>
 
-            <p className={styles.heroDescription}>{hero.description}</p>
+            <motion.p
+              className={styles.heroDescription}
+              variants={animation.fadeUp}
+            >
+              {hero.description}
+            </motion.p>
 
-            <div className={styles.heroActions}>
+            <motion.div
+              className={styles.heroActions}
+              variants={animation.fadeUp}
+            >
               <a
                 href={whatsappLink}
                 target="_blank"
@@ -113,51 +224,84 @@ export default function MedicalLanding() {
                 {hero.secondaryButton}
                 <ArrowRight size={17} />
               </a>
-            </div>
+            </motion.div>
 
-            <div className={styles.trustLine}>
+            <motion.div
+              className={styles.trustLine}
+              variants={animation.fadeUp}
+            >
               <ShieldCheck size={19} />
+
               <span>Professional Care • Patient First</span>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* MEDICAL VISUAL */}
+        {/* THREE.JS MEDICAL VISUAL */}
 
-        {/* ADVANCED 3D MEDICAL VISUAL */}
         <motion.div
           className={styles.visualArea}
-          initial={{ opacity: 0, scale: 0.85 }}
+          initial={motionEnabled ? { opacity: 0, scale: 0.85 } : false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
           <MedicalScene className={styles.threeScene} />
 
-          {/* CENTER MEDICAL ICON */}
-          <div className={styles.sceneIcon}>
+          <motion.div
+            className={styles.sceneIcon}
+            animate={
+              motionEnabled ? { y: [0, -9, 0], scale: [1, 1.04, 1] } : {}
+            }
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
             <HeartPulse size={88} strokeWidth={1.1} />
-          </div>
+          </motion.div>
 
-          {/* FLOATING INFORMATION CARDS */}
-          <div className={`${styles.floatCard} ${styles.cardTop}`}>
+          {/* FLOATING CARD 1 */}
+
+          <motion.div
+            className={`${styles.floatCard} ${styles.cardTop}`}
+            animate={motionEnabled ? { y: [0, -10, 0] } : {}}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
             <span className={styles.floatIcon}>
               <Activity size={19} />
             </span>
+
             <div>
               <strong>Patient Focused</strong>
               <small>Care comes first</small>
             </div>
-          </div>
+          </motion.div>
 
-          <div className={`${styles.floatCard} ${styles.cardBottom}`}>
+          {/* FLOATING CARD 2 */}
+
+          <motion.div
+            className={`${styles.floatCard} ${styles.cardBottom}`}
+            animate={motionEnabled ? { y: [0, 10, 0] } : {}}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
             <span className={styles.floatIcon}>
               <ShieldCheck size={19} />
             </span>
+
             <div>
               <strong>Modern Healthcare</strong>
               <small>Personalized approach</small>
             </div>
-          </div>
+          </motion.div>
 
           <div className={styles.visualCaption}>
             <span>01 / HEALTHCARE EXPERIENCE</span>
@@ -172,33 +316,56 @@ export default function MedicalLanding() {
         </div>
       </section>
 
-      {/* ABOUT DOCTOR */}
+      {/* =================================
+          DOCTOR PROFILE
+      ================================= */}
+
       <section className={styles.about} id="about">
         <motion.div
           className={styles.aboutHeading}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
+          {...reveal}
+          variants={animation.fadeUp}
         >
-          <span className={styles.sectionLabel}>MEET YOUR DOCTOR</span>
+          <span className={styles.sectionLabel}>{profile.eyebrow}</span>
 
           <h2>
-            Healthcare built on
-            <span> trust and understanding.</span>
+            {profile.heading} <span>{profile.highlight}</span>
           </h2>
+
+          <p className={styles.profileIntro}>{profile.description}</p>
         </motion.div>
 
-        <div className={styles.doctorCard}>
+        <motion.div
+          className={styles.doctorCard}
+          {...reveal}
+          variants={animation.fadeUp}
+        >
+          {/* DOCTOR PHOTO */}
+
           <div className={styles.doctorVisual}>
-            <div className={styles.doctorVisualIcon}>
-              <Stethoscope size={70} strokeWidth={1} />
+            {doctor.image ? (
+              <Image
+                src={doctor.image}
+                alt={doctor.name}
+                fill
+                sizes="(max-width: 768px) 90vw, 40vw"
+                className={styles.doctorImage}
+              />
+            ) : (
+              <div className={styles.doctorVisualIcon}>
+                <Stethoscope size={75} strokeWidth={1} />
+              </div>
+            )}
+
+            <div className={styles.doctorPhotoLabel}>
+              <span>{doctor.profileLabel}</span>
             </div>
-            <span>YOUR HEALTHCARE PARTNER</span>
           </div>
 
+          {/* DOCTOR DETAILS */}
+
           <div className={styles.doctorInfo}>
-            <span className={styles.sectionLabel}>PROFESSIONAL PROFILE</span>
+            <span className={styles.sectionLabel}>{profile.cardLabel}</span>
 
             <h3>{doctor.name}</h3>
 
@@ -218,28 +385,78 @@ export default function MedicalLanding() {
               </span>
             </div>
 
-            <a href="#contact" className={styles.textLink}>
-              Contact the clinic <ArrowRight size={17} />
+            {doctor.experience && (
+              <div className={styles.profileExtra}>
+                <CheckCircle2 size={17} />
+                {doctor.experience}
+              </div>
+            )}
+
+            {doctor.qualifications?.length > 0 && (
+              <div className={styles.profileList}>
+                <strong>Qualifications</strong>
+
+                {doctor.qualifications.map((item, index) => (
+                  <span key={index}>
+                    <CheckCircle2 size={15} />
+                    {item}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {doctor.languages?.length > 0 && (
+              <div className={styles.profileList}>
+                <strong>Languages</strong>
+
+                <span>
+                  <Globe size={15} />
+                  {doctor.languages.join(" · ")}
+                </span>
+              </div>
+            )}
+
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.textLink}
+            >
+              Contact the clinic
+              <ArrowRight size={17} />
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* MEDICAL SERVICES */}
+      {/* =================================
+          MEDICAL SERVICES
+      ================================= */}
+
       <section className={styles.services} id="services">
-        <div className={styles.sectionHeader}>
+        <motion.div
+          className={styles.sectionHeader}
+          {...reveal}
+          variants={animation.fadeUp}
+        >
           <div>
-            <span className={styles.sectionLabel}>WHAT WE OFFER</span>
-            <h2>Healthcare services.</h2>
+            <span className={styles.sectionLabel}>
+              {servicesSection.eyebrow}
+            </span>
+
+            <h2>{servicesSection.heading}</h2>
           </div>
 
-          <p>
-            Explore the services available at our clinic. Contact us for more
-            information.
-          </p>
-        </div>
+          <p>{servicesSection.description}</p>
+        </motion.div>
 
-        <div className={styles.serviceGrid}>
+        <motion.div
+          className={styles.serviceGrid}
+          initial={motionEnabled ? "hidden" : "visible"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={animation.stagger}
+        >
           {services.map((service, index) => {
             const Icon = iconMap[service.icon] || Stethoscope;
 
@@ -247,41 +464,69 @@ export default function MedicalLanding() {
               <motion.article
                 key={service.number}
                 className={styles.serviceCard}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ delay: index * 0.12 }}
+                variants={animation.fadeUp}
+                whileHover={
+                  motionEnabled
+                    ? {
+                        y: -10,
+                        rotateX: 3,
+                        rotateY: -3,
+                        scale: 1.02,
+                      }
+                    : {}
+                }
+                transition={{
+                  duration: 0.3,
+                  delay: index * 0.04,
+                }}
+                style={{
+                  transformStyle: "preserve-3d",
+                }}
               >
                 <div className={styles.serviceTop}>
                   <span>{service.number}</span>
-                  <Icon size={30} strokeWidth={1.5} />
+
+                  <div className={styles.serviceIcon}>
+                    <Icon size={30} strokeWidth={1.5} />
+                  </div>
                 </div>
 
                 <h3>{service.title}</h3>
 
                 <p>{service.description}</p>
 
-                <a href="#contact" aria-label={`Ask about ${service.title}`}>
-                  <ArrowUpRight size={22} />
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Ask about ${service.title}`}
+                >
+                  <span>Learn more</span>
+                  <ArrowUpRight size={21} />
                 </a>
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </section>
 
-      {/* CONTACT SECTION */}
+      {/* =================================
+          APPOINTMENT CTA
+      ================================= */}
+
       <section className={styles.contact} id="contact">
-        <div className={styles.contactContent}>
-          <span className={styles.sectionLabel}>LETs CONNECT</span>
+        <motion.div
+          className={styles.contactContent}
+          {...reveal}
+          variants={animation.fadeLeft}
+        >
+          <span className={styles.sectionLabel}>{contact.eyebrow}</span>
 
           <h2>
-            Your next step towards
-            <span> better care.</span>
+            {contact.heading} <span>{contact.highlight}</span>
           </h2>
 
-          <p>Contact our clinic to ask questions or request an appointment.</p>
+          <p>{contact.description}</p>
 
           <a
             href={whatsappLink}
@@ -290,39 +535,59 @@ export default function MedicalLanding() {
             className={styles.primaryButton}
           >
             <CalendarDays size={19} />
-            Request an Appointment
+            {contact.button}
             <ArrowUpRight size={18} />
           </a>
-        </div>
+        </motion.div>
 
-        <div className={styles.contactDetails}>
-          <div>
+        <motion.div
+          className={styles.contactDetails}
+          {...reveal}
+          variants={animation.fadeRight}
+        >
+          <a href={phoneLink}>
             <Phone />
             <span>{clinic.phone}</span>
-          </div>
+          </a>
 
-          <div>
+          <a href={emailLink}>
+            <Mail />
+            <span>{clinic.email}</span>
+          </a>
+
+          <a href={mapLink} target="_blank" rel="noreferrer">
             <MapPin />
             <span>{clinic.address}</span>
-          </div>
+          </a>
 
           <div>
             <Clock3 />
             <span>{clinic.timings}</span>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* FOOTER */}
+      {/* =================================
+          FOOTER
+      ================================= */}
+
       <footer className={styles.footer}>
         <a href="#home" className={styles.logo}>
           <span className={styles.logoIcon}>
             <HeartPulse size={21} />
           </span>
+
           {siteData.brandName}
         </a>
 
         <p>Healthcare with care, trust and compassion.</p>
+
+        <div className={styles.footerLinks}>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
 
         <span>Copyright 2026 {siteData.brandName}. All rights reserved.</span>
       </footer>
