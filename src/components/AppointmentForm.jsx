@@ -22,10 +22,12 @@ export default function AppointmentForm({ doctor, clinic, theme }) {
   const [error, setError] = useState("");
 
   const updateField = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
 
     setError("");
   };
@@ -36,7 +38,12 @@ export default function AppointmentForm({ doctor, clinic, theme }) {
     const whatsappNumber = clinic.whatsapp?.replace(/\D/g, "");
 
     if (!whatsappNumber) {
-      setError("Please configure the clinic WhatsApp number.");
+      setError("The clinic WhatsApp number has not been configured.");
+      return;
+    }
+
+    if (!form.patientName.trim() || !form.phone.trim()) {
+      setError("Please enter your name and phone number.");
       return;
     }
 
@@ -50,8 +57,8 @@ Specialty: ${doctor.specialty}
 Clinic: ${clinic.name}
 Clinic Address: ${clinic.address}
 
-Patient Name: ${form.patientName}
-Phone Number: ${form.phone}
+Patient Name: ${form.patientName.trim()}
+Phone Number: ${form.phone.trim()}
 
 Additional Message:
 ${form.message.trim() || "No additional message."}
@@ -61,7 +68,9 @@ Please contact me regarding appointment availability.
 Thank you.
     `.trim();
 
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      whatsappMessage,
+    )}`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
@@ -72,10 +81,11 @@ Thank you.
       id="appointment"
       style={{
         "--booking-primary": theme?.primary || "#123B52",
-        "--booking-secondary": theme?.secondary || "#16B8A6",
+        "--booking-secondary": theme?.secondary || "#3498DB",
       }}
     >
       <div className={styles.bookingContainer}>
+        {/* LEFT INFORMATION */}
         <div className={styles.bookingInfo}>
           <span className={styles.eyebrow}>
             <CalendarDays size={16} />
@@ -96,6 +106,7 @@ Thank you.
             <span>
               <ShieldCheck />
             </span>
+
             <div>
               <strong>Personalized Care</strong>
               <small>Every patient matters.</small>
@@ -106,6 +117,7 @@ Thank you.
             <span>
               <MessageSquare />
             </span>
+
             <div>
               <strong>Direct WhatsApp Contact</strong>
               <small>Connect with the clinic easily.</small>
@@ -113,6 +125,7 @@ Thank you.
           </div>
         </div>
 
+        {/* APPOINTMENT FORM */}
         <form className={styles.bookingForm} onSubmit={handleSubmit}>
           <div className={styles.formHeader}>
             <span>BOOK YOUR VISIT</span>
@@ -120,6 +133,7 @@ Thank you.
             <p>Enter your details below.</p>
           </div>
 
+          {/* PATIENT NAME */}
           <div className={styles.formGroup}>
             <label htmlFor="patientName">Patient Name</label>
 
@@ -139,6 +153,7 @@ Thank you.
             </div>
           </div>
 
+          {/* PHONE NUMBER */}
           <div className={styles.formGroup}>
             <label htmlFor="patientPhone">Phone Number</label>
 
@@ -158,14 +173,17 @@ Thank you.
             </div>
           </div>
 
+          {/* OPTIONAL MESSAGE */}
           <div className={styles.formGroup}>
-            <label htmlFor="message">Additional Message (Optional)</label>
+            <label htmlFor="patientMessage">
+              Additional Message (Optional)
+            </label>
 
             <div className={styles.messageWrapper}>
               <MessageSquare size={18} />
 
               <textarea
-                id="message"
+                id="patientMessage"
                 name="message"
                 placeholder="How can we help you?"
                 rows={4}
@@ -184,8 +202,11 @@ Thank you.
 
           <div className={styles.privacyNote}>
             <ShieldCheck size={15} />
-            Your request will open directly in WhatsApp. Sending it does not
-            confirm an appointment.
+
+            <span>
+              Your request will open directly in WhatsApp. Sending it does not
+              confirm an appointment.
+            </span>
           </div>
         </form>
       </div>

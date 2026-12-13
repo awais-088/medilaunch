@@ -1,16 +1,31 @@
 .bookingSection {
-  padding: 110px 7%;
+  width: 100%;
+  padding: 100px 7%;
   background: #f5fafb;
+  box-sizing: border-box;
+}
+
+.bookingSection *,
+.bookingSection *::before,
+.bookingSection *::after {
+  box-sizing: border-box;
 }
 
 .bookingContainer {
+  width: 100%;
   max-width: 1250px;
-  margin: auto;
+  margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 85px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 75px;
   align-items: center;
+}
+
+/* LEFT INFORMATION */
+
+.bookingInfo {
+  min-width: 0;
 }
 
 .bookingInfo h2 {
@@ -56,6 +71,7 @@
 .bookingFeature > span {
   width: 47px;
   height: 47px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 14px;
@@ -83,10 +99,15 @@
   font-size: 12px;
 }
 
-/* FORM */
+/* FORM CARD */
 
 .bookingForm {
-  padding: 38px;
+  width: 100%;
+  min-width: 0;
+  max-width: 540px;
+  justify-self: end;
+
+  padding: 40px;
   background: white;
   border: 1px solid #e6eff0;
   border-radius: 25px;
@@ -107,7 +128,8 @@
 .formHeader h3 {
   margin: 12px 0 7px;
   color: var(--booking-primary);
-  font-size: 25px;
+  font-size: 26px;
+  line-height: 1.3;
 }
 
 .formHeader p {
@@ -119,7 +141,7 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin-bottom: 19px;
+  margin-bottom: 20px;
   min-width: 0;
 }
 
@@ -130,21 +152,27 @@
 }
 
 .inputWrapper {
+  width: 100%;
   min-width: 0;
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 0 14px;
-  height: 52px;
+  padding: 0 15px;
+  height: 54px;
   border: 1px solid #e5edef;
   border-radius: 11px;
   color: var(--booking-secondary);
   background: #fbfdfd;
+  transition: 0.25s ease;
 }
 
 .inputWrapper:focus-within {
   border-color: var(--booking-secondary);
-  box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.08);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.09);
+}
+
+.inputWrapper svg {
+  flex-shrink: 0;
 }
 
 .inputWrapper input {
@@ -156,50 +184,75 @@
   background: transparent;
   color: #244354;
   font-size: 13px;
+  font-family: inherit;
 }
 
-.formGroup select,
-.formGroup textarea {
+.inputWrapper input::placeholder {
+  color: #9aa9ae;
+}
+
+/* MESSAGE FIELD */
+
+.messageWrapper {
   width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
   padding: 15px;
   border: 1px solid #e5edef;
   border-radius: 11px;
-  outline: none;
   background: #fbfdfd;
+  color: var(--booking-secondary);
+  transition: 0.25s ease;
+}
+
+.messageWrapper:focus-within {
+  border-color: var(--booking-secondary);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.09);
+}
+
+.messageWrapper svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.messageWrapper textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 95px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
   color: #244354;
   font-family: inherit;
   font-size: 13px;
+  line-height: 1.6;
 }
 
-.formGroup textarea {
-  resize: vertical;
-  min-height: 90px;
+.messageWrapper textarea::placeholder {
+  color: #9aa9ae;
 }
 
-.formGroup select:focus,
-.formGroup textarea:focus {
-  border-color: var(--booking-secondary);
-}
-
-.formRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-}
+/* SUBMIT BUTTON */
 
 .submitButton {
   width: 100%;
   min-height: 55px;
+  padding: 12px 18px;
   border: none;
   border-radius: 12px;
   background: var(--booking-primary);
   color: white;
   font-weight: 700;
   font-size: 13px;
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
+
   cursor: pointer;
   transition: 0.3s ease;
 }
@@ -207,7 +260,7 @@
 .submitButton:hover {
   background: var(--booking-secondary);
   transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(22, 184, 166, 0.2);
+  box-shadow: 0 12px 25px rgba(52, 152, 219, 0.2);
 }
 
 .privacyNote {
@@ -230,30 +283,40 @@
 .errorMessage {
   color: #c0392b;
   font-size: 12px;
-  margin-bottom: 14px;
+  margin: 0 0 14px;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 900px) {
+  .bookingSection {
+    padding: 80px 6%;
+  }
+
   .bookingContainer {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
   }
 
   .bookingInfo {
     max-width: 650px;
   }
+
+  .bookingForm {
+    max-width: 650px;
+    justify-self: start;
+  }
 }
+
+/* MOBILE */
 
 @media (max-width: 550px) {
   .bookingSection {
-    padding: 75px 5%;
+    padding: 70px 5%;
   }
 
-  .bookingForm {
-    padding: 23px 17px;
-    border-radius: 19px;
+  .bookingContainer {
+    gap: 32px;
   }
 
   .bookingInfo h2 {
@@ -261,49 +324,16 @@
     letter-spacing: -1.5px;
   }
 
-  .formRow {
-    grid-template-columns: 1fr;
-    gap: 0;
+  .bookingForm {
+    padding: 25px 19px;
+    border-radius: 19px;
+  }
+
+  .formHeader h3 {
+    font-size: 23px;
   }
 
   .submitButton {
     font-size: 12px;
   }
-}
-
-.messageWrapper {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 15px;
-  border: 1px solid #e5edef;
-  border-radius: 11px;
-  background: #fbfdfd;
-  color: var(--booking-secondary);
-}
-
-.messageWrapper:focus-within {
-  border-color: var(--booking-secondary);
-  box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.08);
-}
-
-.messageWrapper svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.messageWrapper textarea {
-  width: 100%;
-  min-width: 0;
-  border: none;
-  outline: none;
-  resize: vertical;
-  background: transparent;
-  color: #244354;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-.messageWrapper textarea::placeholder {
-  color: #9aa9ae;
 }

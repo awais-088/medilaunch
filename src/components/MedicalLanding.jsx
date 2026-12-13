@@ -549,9 +549,17 @@ export default function MedicalLanding() {
           APPOINTMENT CTA
       ================================= */}
 
+      {/* =================================
+    APPOINTMENT BOOKING
+================================= */}
+
+      <AppointmentForm doctor={doctor} clinic={clinic} theme={theme} />
+
+      {/* =================================
+    CONTACT SECTION
+================================= */}
+
       <section className={styles.contact} id="contact">
-        {/* APPOINTMENT BOOKING */}
-        <AppointmentForm doctor={doctor} clinic={clinic} theme={theme} />
         <motion.div
           className={styles.contactContent}
           {...reveal}
