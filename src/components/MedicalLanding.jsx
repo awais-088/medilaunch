@@ -1,5 +1,5 @@
 "use client";
-
+import MedicalScene from "./MedicalScene";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -123,20 +123,22 @@ export default function MedicalLanding() {
         </div>
 
         {/* MEDICAL VISUAL */}
+
+        {/* ADVANCED 3D MEDICAL VISUAL */}
         <motion.div
           className={styles.visualArea}
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-          <div className={`${styles.orbit} ${styles.orbitOne}`} />
-          <div className={`${styles.orbit} ${styles.orbitTwo}`} />
+          <MedicalScene className={styles.threeScene} />
 
-          <div className={styles.medicalOrb}>
-            <div className={styles.orbGlow} />
-            <HeartPulse size={100} strokeWidth={1.1} />
+          {/* CENTER MEDICAL ICON */}
+          <div className={styles.sceneIcon}>
+            <HeartPulse size={88} strokeWidth={1.1} />
           </div>
 
+          {/* FLOATING INFORMATION CARDS */}
           <div className={`${styles.floatCard} ${styles.cardTop}`}>
             <span className={styles.floatIcon}>
               <Activity size={19} />

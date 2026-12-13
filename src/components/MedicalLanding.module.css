@@ -1,11 +1,22 @@
+/* =========================================
+   MEDILaunch — FUTURISTIC MEDICAL WEBSITE
+   Responsive Desktop + Tablet + Mobile
+========================================= */
+
 .page {
   --primary: #123b52;
   --secondary: #16b8a6;
   --accent: #b6f3e9;
+
   background: #f8fbfc;
   color: #123b52;
   overflow: hidden;
+  width: 100%;
 }
+
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .navbar {
   max-width: 1440px;
@@ -79,6 +90,10 @@
   color: var(--primary);
 }
 
+/* =========================================
+   HERO SECTION
+========================================= */
+
 .hero {
   min-height: 690px;
   max-width: 1600px;
@@ -88,6 +103,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
+
   background: radial-gradient(ellipse at 75% 45%, #d9f7f1 0%, transparent 45%);
 }
 
@@ -115,7 +131,7 @@
 
 .hero h1 {
   max-width: 670px;
-  font-size: clamp(43px, 5.3vw, 76px);
+  font-size: clamp(42px, 4.5vw, 66px);
   line-height: 1.08;
   letter-spacing: -3.8px;
   margin: 28px 0;
@@ -169,6 +185,10 @@
   color: var(--secondary);
 }
 
+/* =========================================
+   ADVANCED THREE.JS MEDICAL SCENE
+========================================= */
+
 .visualArea {
   min-height: 480px;
   position: relative;
@@ -176,73 +196,84 @@
   justify-content: center;
   align-items: center;
   perspective: 1000px;
+  isolation: isolate;
+  overflow: visible;
 }
 
-.medicalOrb {
-  position: relative;
+/* Three.js Canvas Container */
+
+.threeScene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.threeScene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Center Medical Icon */
+
+.sceneIcon {
+  position: absolute;
   z-index: 2;
-  width: min(340px, 70%);
-  aspect-ratio: 1;
-  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  background: radial-gradient(
-    circle at 35% 25%,
-    #68e6d2,
-    #168f91 42%,
-    #123b52 85%
-  );
-  box-shadow:
-    0 35px 90px #123b5235,
-    inset -15px -20px 40px #0b283b80,
-    inset 10px 10px 35px #ffffff55;
-  animation: floatOrb 6s ease-in-out infinite;
-  transform-style: preserve-3d;
+
+  color: #ffffff;
+  pointer-events: none;
+
+  filter: drop-shadow(0 5px 15px #ffffff80) drop-shadow(0 0 20px #16b8a680);
 }
 
-.medicalOrb svg {
-  filter: drop-shadow(0 8px 15px #123b5260);
+.sceneIcon svg {
+  width: 88px;
+  height: 88px;
+  stroke-width: 1.2;
 }
 
-.orbit {
-  position: absolute;
-  width: 410px;
-  max-width: 90%;
-  aspect-ratio: 1;
-  border: 1px solid #16b8a644;
-  border-radius: 50%;
-  transform: rotateX(65deg) rotateZ(-25deg);
-}
-
-.orbitTwo {
-  width: 480px;
-  transform: rotateX(65deg) rotateZ(35deg);
-  border-style: dashed;
-}
-
-.orbGlow {
-  position: absolute;
-  inset: -40px;
-  border-radius: 50%;
-  background: #16b8a61a;
-  filter: blur(45px);
-  z-index: -1;
-}
+/* =========================================
+   FLOATING GLASSMORPHISM CARDS
+========================================= */
 
 .floatCard {
   position: absolute;
   z-index: 3;
+
   display: flex;
   align-items: center;
   gap: 12px;
+
   padding: 15px;
+
   border: 1px solid #ffffff;
   border-radius: 15px;
-  background: #ffffffdc;
+
+  background: rgba(255, 255, 255, 0.86);
+
   box-shadow: 0 18px 50px #123b5215;
-  backdrop-filter: blur(15px);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.floatCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 55px #123b5225;
 }
 
 .floatCard strong,
@@ -266,6 +297,7 @@
   padding: 11px;
   border-radius: 11px;
   display: flex;
+  flex-shrink: 0;
 }
 
 .cardTop {
@@ -278,31 +310,46 @@
   left: -15px;
 }
 
+/* Scene Caption */
+
 .visualCaption {
   position: absolute;
   bottom: 5px;
   left: 5%;
   right: 5%;
+  z-index: 3;
+
   display: flex;
   justify-content: space-between;
+
   color: #8da2a9;
   font-size: 9px;
   letter-spacing: 1px;
+  pointer-events: none;
 }
+
+/* Hero Footer */
 
 .heroFooter {
   position: absolute;
   bottom: 20px;
   left: 8%;
   right: 8%;
+
   border-top: 1px solid #dfeaec;
   padding-top: 16px;
+
   display: flex;
   justify-content: space-between;
+
   color: #81959d;
   font-size: 9px;
   letter-spacing: 1.4px;
 }
+
+/* =========================================
+   ABOUT DOCTOR SECTION
+========================================= */
 
 .about,
 .services {
@@ -330,8 +377,10 @@
   grid-template-columns: 0.8fr 1.2fr;
   gap: 60px;
   align-items: center;
+
   padding: 35px;
   border-radius: 26px;
+
   background: white;
   box-shadow: 0 20px 70px #123b520a;
 }
@@ -339,13 +388,16 @@
 .doctorVisual {
   min-height: 320px;
   border-radius: 20px;
+
   background:
     radial-gradient(circle at 50% 35%, #d9f8f0, transparent 60%), #eaf5f5;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 25px;
+
   color: var(--primary);
 }
 
@@ -353,8 +405,10 @@
   width: 170px;
   height: 170px;
   border-radius: 50%;
+
   display: grid;
   place-items: center;
+
   background: #ffffffaa;
   box-shadow: 0 20px 55px #123b5218;
 }
@@ -402,15 +456,21 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+
   color: var(--primary);
   text-decoration: none;
   font-weight: 700;
   font-size: 13px;
 }
 
+/* =========================================
+   MEDICAL SERVICES
+========================================= */
+
 .services {
   background: #eef7f7;
   max-width: none;
+
   padding-left: max(9%, calc((100% - 1230px) / 2));
   padding-right: max(9%, calc((100% - 1230px) / 2));
 }
@@ -483,12 +543,18 @@
   margin-top: 12px;
 }
 
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
 .contact {
   padding: 100px 9%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 50px;
+
   background: var(--primary);
   color: white;
 }
@@ -530,8 +596,13 @@
   flex-shrink: 0;
 }
 
+/* =========================================
+   FOOTER
+========================================= */
+
 .footer {
   padding: 35px 9%;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -545,20 +616,19 @@
   color: #81959d;
 }
 
-@keyframes floatOrb {
-  0%,
-  100% {
-    transform: translateY(0) rotateY(-8deg);
-  }
-  50% {
-    transform: translateY(-18px) rotateY(8deg);
-  }
-}
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
 
 @media (max-width: 1000px) {
   .hero {
     padding-left: 6%;
     padding-right: 6%;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 58px);
+    letter-spacing: -2.8px;
   }
 
   .cardTop {
@@ -572,7 +642,15 @@
   .doctorCard {
     gap: 30px;
   }
+
+  .visualArea {
+    min-height: 430px;
+  }
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
 
 @media (max-width: 768px) {
   .navbar {
@@ -615,18 +693,16 @@
   .visualArea {
     min-height: 420px;
     margin-top: 20px;
+    width: 100%;
   }
 
-  .medicalOrb {
-    width: 250px;
+  .threeScene {
+    width: 100%;
   }
 
-  .orbit {
-    width: 310px;
-  }
-
-  .orbitTwo {
-    width: 350px;
+  .sceneIcon svg {
+    width: 65px;
+    height: 65px;
   }
 
   .cardTop {
@@ -697,9 +773,14 @@
   }
 }
 
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
 @media (max-width: 380px) {
   .hero h1 {
     font-size: 39px;
+    letter-spacing: -2px;
   }
 
   .heroActions {
@@ -711,6 +792,15 @@
     width: 100%;
   }
 
+  .visualArea {
+    min-height: 340px;
+  }
+
+  .floatCard {
+    padding: 9px;
+    gap: 8px;
+  }
+
   .floatCard strong {
     font-size: 10px;
   }
@@ -718,14 +808,28 @@
   .floatCard small {
     font-size: 9px;
   }
+
+  .floatIcon {
+    padding: 8px;
+  }
 }
 
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .medicalOrb {
-    animation: none;
+  .floatCard,
+  .serviceCard,
+  .primaryButton,
+  .navButton {
+    transition: none;
   }
 
-  .serviceCard {
-    transition: none;
+  .floatCard:hover,
+  .serviceCard:hover,
+  .primaryButton:hover,
+  .navButton:hover {
+    transform: none;
   }
 }
