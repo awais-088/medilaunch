@@ -322,10 +322,7 @@ export default function MedicalLanding() {
 
         <p>Healthcare with care, trust and compassion.</p>
 
-        <span>
-          Copyright {new Date().getFullYear()} {siteData.brandName}. All rights
-          reserved.
-        </span>
+        <span>Copyright 2026 {siteData.brandName}. All rights reserved.</span>
       </footer>
     </main>
   );
