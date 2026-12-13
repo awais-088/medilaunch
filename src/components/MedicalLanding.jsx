@@ -132,12 +132,13 @@ export default function MedicalLanding() {
 
   return (
     <main
-      className={styles.page}
+      className={`${styles.page} ${styles.specialtyTheme}`}
       style={{
         "--primary": theme.primary,
         "--secondary": theme.secondary,
         "--accent": theme.accent,
         "--background": theme.background,
+        "--specialty-glow": theme.glow,
       }}
     >
       {/* =================================

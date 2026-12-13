@@ -104,7 +104,13 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
 
-  background: radial-gradient(ellipse at 75% 45%, #d9f7f1 0%, transparent 45%);
+  background:
+    radial-gradient(
+      ellipse at 75% 45%,
+      var(--specialty-glow) 0%,
+      transparent 48%
+    ),
+    var(--background);
 }
 
 .heroContent {
@@ -1082,5 +1088,74 @@
   .doctorVisual:hover .doctorImage,
   .serviceCard:hover .serviceIcon {
     transform: none;
+  }
+}
+
+/* =========================================
+   SPECIALTY THEME SYSTEM
+========================================= */
+
+.specialtyTheme {
+  transition: background-color 0.4s ease;
+}
+
+.specialtyTheme .eyebrow {
+  background: color-mix(in srgb, var(--accent) 65%, white);
+  color: var(--secondary);
+}
+
+.specialtyTheme .sectionLabel {
+  color: var(--secondary);
+}
+
+.specialtyTheme .doctorVisual {
+  background:
+    radial-gradient(circle at 50% 35%, var(--specialty-glow), transparent 65%),
+    var(--background);
+}
+
+.specialtyTheme .doctorVisualIcon {
+  color: var(--primary);
+}
+
+.specialtyTheme .serviceIcon,
+.specialtyTheme .floatIcon {
+  background: color-mix(in srgb, var(--accent) 65%, white);
+  color: var(--secondary);
+}
+
+.specialtyTheme .serviceCard:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 25px 65px color-mix(in srgb, var(--secondary) 16%, transparent);
+}
+
+.specialtyTheme .doctorDetails svg,
+.specialtyTheme .profileList svg {
+  color: var(--secondary);
+}
+
+.specialtyTheme .contact {
+  background: var(--primary);
+}
+
+.specialtyTheme .contact .sectionLabel {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .specialtyTheme .hero {
+    background:
+      radial-gradient(
+        ellipse at 50% 65%,
+        var(--specialty-glow),
+        transparent 60%
+      ),
+      var(--background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specialtyTheme {
+    transition: none;
   }
 }
