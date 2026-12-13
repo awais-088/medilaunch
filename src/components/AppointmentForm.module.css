@@ -1,0 +1,36 @@
+.messageWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid #e5edef;
+  border-radius: 11px;
+  background: #fbfdfd;
+  color: var(--booking-secondary);
+}
+
+.messageWrapper:focus-within {
+  border-color: var(--booking-secondary);
+  box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.08);
+}
+
+.messageWrapper svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.messageWrapper textarea {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: #244354;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.messageWrapper textarea::placeholder {
+  color: #9aa9ae;
+}

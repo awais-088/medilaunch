@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-
+import AppointmentForm from "./AppointmentForm";
 import MedicalScene from "./MedicalScene";
 import siteData from "@/data/siteData";
 import styles from "./MedicalLanding.module.css";
@@ -550,6 +550,8 @@ export default function MedicalLanding() {
       ================================= */}
 
       <section className={styles.contact} id="contact">
+        {/* APPOINTMENT BOOKING */}
+        <AppointmentForm doctor={doctor} clinic={clinic} theme={theme} />
         <motion.div
           className={styles.contactContent}
           {...reveal}
