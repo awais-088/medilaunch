@@ -49,32 +49,127 @@ function SpecialtyModel({ specialty, color }) {
       );
 
     // TOOTH — DENTISTRY
+
     case "dentistry":
       return (
         <group scale={1.15}>
-          <mesh position={[0, 0.15, 0]}>
-            <cylinderGeometry args={[0.48, 0.32, 0.7, 32]} />
-            <meshStandardMaterial
-              color="#F5FCFF"
-              metalness={0.15}
-              roughness={0.16}
+          {/* BACKGROUND HOLOGRAPHIC ORBITS */}
+          <mesh rotation={[0.8, 0.3, 0.5]}>
+            <torusGeometry args={[1.45, 0.012, 12, 100]} />
+            <meshBasicMaterial color="#36d9cf" transparent opacity={0.65} />
+          </mesh>
+
+          <mesh rotation={[1.1, 0.8, -0.4]}>
+            <torusGeometry args={[1.7, 0.009, 12, 100]} />
+            <meshBasicMaterial color="#8de9f0" transparent opacity={0.45} />
+          </mesh>
+
+          {/* SOFT GUM BASE */}
+          <mesh position={[0, -0.42, -0.12]} scale={[0.76, 0.24, 0.42]}>
+            <sphereGeometry args={[1, 48, 32]} />
+            <meshPhysicalMaterial
+              color="#e99caa"
+              roughness={0.32}
+              metalness={0.05}
+              clearcoat={0.5}
             />
           </mesh>
 
-          <mesh position={[0, -0.5, 0.03]}>
-            <coneGeometry args={[0.23, 0.85, 32]} />
-            <meshStandardMaterial color="#E6F8FF" />
-          </mesh>
+          {/* MAIN TOOTH CROWN */}
+          <group position={[0, 0.12, 0]}>
+            {/* CENTRAL CROWN */}
+            <mesh scale={[0.56, 0.49, 0.43]}>
+              <sphereGeometry args={[1, 64, 48]} />
+              <meshPhysicalMaterial
+                color="#fffefa"
+                roughness={0.12}
+                metalness={0.02}
+                clearcoat={1}
+                clearcoatRoughness={0.08}
+              />
+            </mesh>
 
-          <mesh position={[-0.23, -0.46, 0]}>
-            <coneGeometry args={[0.16, 0.7, 24]} />
-            <meshStandardMaterial color="#DDF2FA" />
-          </mesh>
+            {/* LEFT CROWN LOBE */}
+            <mesh position={[-0.31, 0.15, 0]} scale={[0.27, 0.32, 0.35]}>
+              <sphereGeometry args={[1, 40, 32]} />
+              <meshPhysicalMaterial
+                color="#ffffff"
+                roughness={0.13}
+                clearcoat={1}
+              />
+            </mesh>
 
-          <mesh position={[0.23, -0.46, 0]}>
-            <coneGeometry args={[0.16, 0.7, 24]} />
-            <meshStandardMaterial color="#DDF2FA" />
-          </mesh>
+            {/* RIGHT CROWN LOBE */}
+            <mesh position={[0.31, 0.15, 0]} scale={[0.27, 0.32, 0.35]}>
+              <sphereGeometry args={[1, 40, 32]} />
+              <meshPhysicalMaterial
+                color="#ffffff"
+                roughness={0.13}
+                clearcoat={1}
+              />
+            </mesh>
+
+            {/* LEFT TOOTH ROOT */}
+            <mesh position={[-0.22, -0.65, 0]} rotation={[0, 0, -0.12]}>
+              <cylinderGeometry args={[0.045, 0.17, 0.75, 40]} />
+              <meshPhysicalMaterial
+                color="#f5f7ef"
+                roughness={0.2}
+                clearcoat={0.8}
+              />
+            </mesh>
+
+            {/* RIGHT TOOTH ROOT */}
+            <mesh position={[0.22, -0.65, 0]} rotation={[0, 0, 0.12]}>
+              <cylinderGeometry args={[0.045, 0.17, 0.75, 40]} />
+              <meshPhysicalMaterial
+                color="#f5f7ef"
+                roughness={0.2}
+                clearcoat={0.8}
+              />
+            </mesh>
+          </group>
+
+          {/* DENTAL MIRROR */}
+          <group position={[0.9, 0.55, 0.15]} rotation={[0.2, 0.2, -0.55]}>
+            <mesh position={[0, -0.28, 0]}>
+              <cylinderGeometry args={[0.025, 0.025, 0.58, 20]} />
+              <meshStandardMaterial
+                color="#9debf0"
+                metalness={0.95}
+                roughness={0.12}
+              />
+            </mesh>
+
+            <mesh position={[0, 0.06, 0]}>
+              <sphereGeometry args={[0.15, 32, 32]} />
+              <meshPhysicalMaterial
+                color="#bdfaff"
+                metalness={0.95}
+                roughness={0.08}
+                clearcoat={1}
+              />
+            </mesh>
+
+            <mesh position={[0, 0.06, 0.025]}>
+              <circleGeometry args={[0.105, 40]} />
+              <meshBasicMaterial color="#d9ffff" />
+            </mesh>
+          </group>
+
+          {/* SMALL HOLOGRAPHIC SCAN POINTS */}
+          {Array.from({ length: 12 }).map((_, i) => {
+            const angle = (i / 12) * Math.PI * 2;
+            return (
+              <mesh
+                key={i}
+                position={[Math.cos(angle) * 1.05, Math.sin(angle) * 0.95, 0.1]}
+              >
+                <sphereGeometry args={[0.025, 12, 12]} />
+                <meshBasicMaterial color="#49ded7" transparent opacity={0.8} />
+              </mesh>
+            );
+          })}
         </group>
       );
 
