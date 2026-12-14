@@ -126,23 +126,61 @@ const specialtyPresets = {
     services: [
       {
         number: "01",
-        title: "Dental Consultation",
+        title: "General Dentistry",
         description:
-          "Discuss your dental concerns and explore suitable care options.",
+          "Dental examinations, consultations, fillings and preventive oral healthcare.",
         icon: "consultation",
       },
       {
         number: "02",
-        title: "Oral Healthcare",
-        description: "Guidance on maintaining healthy teeth and gums.",
+        title: "Braces & Clear Aligners",
+        description:
+          "Orthodontic care, metal braces and clear aligner treatment options.",
         icon: "health",
       },
       {
         number: "03",
-        title: "Restorative Dental Care",
+        title: "Dental Implants",
         description:
-          "Consultation about available restorative dental care options.",
+          "Dental implant consultation and treatment options for missing teeth.",
         icon: "care",
+      },
+      {
+        number: "04",
+        title: "Root Canal Treatment",
+        description: "Treatment options for damaged or infected dental pulp.",
+        icon: "health",
+      },
+      {
+        number: "05",
+        title: "Crowns, Bridges & Dentures",
+        description: "Restorative options for damaged or missing teeth.",
+        icon: "care",
+      },
+      {
+        number: "06",
+        title: "Teeth Whitening & Veneers",
+        description: "Cosmetic dental treatments designed to enhance smiles.",
+        icon: "consultation",
+      },
+      {
+        number: "07",
+        title: "Scaling & Polishing",
+        description: "Professional dental cleaning and oral hygiene services.",
+        icon: "health",
+      },
+      {
+        number: "08",
+        title: "Pediatric Dentistry",
+        description: "Dental care and treatment options for children.",
+        icon: "care",
+      },
+      {
+        number: "09",
+        title: "Facial Aesthetics",
+        description:
+          "Aesthetic services including selected skin and facial treatments.",
+        icon: "consultation",
       },
     ],
   },
@@ -766,26 +804,31 @@ const activeSpecialty =
 // =========================================
 
 const doctor = {
-  name: "Dr. Ayesha Rahman",
+  name: "Dr. Saad Naveed",
 
-  designation: "Consultant Physician",
+  designation: "Dentist & Orthodontist",
 
-  specialty: activeSpecialty.specialty,
+  specialty: "Dentistry, Orthodontics & Aesthetic Dentistry",
 
   specialtyKey: activeSpecialtyKey,
 
   description:
-    "Dedicated to providing personalized, compassionate and modern healthcare for every patient.",
+    "Providing patient-focused dental care, orthodontic treatments and smile enhancement services at Dental Works & Aesthetics.",
 
-  experience: "",
+  experience: "Professional dental care",
 
-  qualifications: [],
+  qualifications: [
+    "BDS",
+    "MCPS – Orthodontics",
+    "Certified in Dental Implants",
+    "Advanced Aesthetic Dentistry Training",
+  ],
 
   languages: ["English", "Urdu"],
 
   image: "",
 
-  profileLabel: "YOUR HEALTHCARE PARTNER",
+  profileLabel: "DENTAL CARE PROFESSIONAL",
 };
 
 // =========================================
@@ -793,21 +836,28 @@ const doctor = {
 // =========================================
 
 const clinic = {
-  name: "MediCare Clinic",
+  name: "Dental Works & Aesthetics",
 
-  address: "Your clinic address, Lahore, Pakistan",
+  address:
+    "Shop No. 14–15, C Block, Bank Square Market, Model Town, Lahore, 54000, Pakistan",
 
-  timings: "Monday - Saturday | 4 PM - 9 PM",
+  timings: "Monday – Saturday | 4:00 PM – 9:00 PM | Sunday Closed",
 
-  phone: "+923431409700",
+  // Provisional number from the Google Maps business listing.
+  // Confirm with the clinic before publishing.
+  phone: "+923249400054",
 
-  email: "hello@example.com",
+  email: "dentalworkslahore@gmail.com",
 
-  whatsapp: "923431409700",
+  whatsapp: "923249400054",
 
-  mapQuery: "Your actual clinic name, street address, Lahore, Pakistan",
+  mapQuery:
+    "Dental Works & Aesthetics, Shop No. 14–15, C Block, Bank Square Market, Model Town, Lahore, Pakistan",
+
   mapEmbedUrl: "",
-  mapUrl: "",
+
+  mapUrl:
+    "https://www.google.com/maps/place/Dental+Works+and+Aesthetics/@31.488081,74.2546562,9750m/data=!3m1!1e3!4m9!1m2!2m1!1sdentist+in+lahore!3m5!1s0x391904117f05d647:0xaf432cfdbe369de1!8m2!3d31.4880808!4d74.3267537",
 };
 
 // =========================================
@@ -815,8 +865,7 @@ const clinic = {
 // =========================================
 
 const siteData = {
-  brandName: "MediCare",
-
+  brandName: "Dental Works & Aesthetics",
   doctor,
 
   clinic,
@@ -836,27 +885,27 @@ const siteData = {
   },
 
   profile: {
-    eyebrow: "MEET YOUR DOCTOR",
+    eyebrow: "MEET OUR DENTAL TEAM",
 
-    heading: "Healthcare built on",
+    heading: "Creating healthier",
 
-    highlight: "trust and understanding.",
+    highlight: "smiles with confidence.",
 
     description:
-      "Experience professional healthcare with a personalized approach focused on your individual needs.",
+      "Discover personalized dental, orthodontic and aesthetic care in a welcoming environment for patients of all ages.",
 
-    cardLabel: "PROFESSIONAL PROFILE",
+    cardLabel: "OUR DENTAL PROFESSIONAL",
   },
 
   services: activeSpecialty.services,
 
   servicesSection: {
-    eyebrow: "WHAT WE OFFER",
+    eyebrow: "OUR DENTAL & AESTHETIC SERVICES",
 
-    heading: "Healthcare services.",
+    heading: "Complete care for your smile.",
 
     description:
-      "Explore the services available at our clinic. Contact us for more information.",
+      "Explore dental, orthodontic, restorative and facial aesthetic services available at our Lahore clinics.",
   },
 
   contact: {
@@ -885,17 +934,21 @@ const siteData = {
   },
 
   seo: {
-    title: `${doctor.name} | ${activeSpecialty.specialty} | MediCare`,
+    title: "Dental Works & Aesthetics | Dentist in Lahore",
 
-    description: activeSpecialty.description,
+    description:
+      "Explore dental care, braces, clear aligners, implants, cosmetic dentistry and facial aesthetic services at Dental Works & Aesthetics in Lahore.",
 
     keywords: [
-      doctor.name,
-      activeSpecialty.specialty,
-      "Doctor",
-      "Medical Clinic",
-      "Healthcare",
-      "Appointments",
+      "Dental Works & Aesthetics",
+      "Dentist in Lahore",
+      "Dental Clinic Lahore",
+      "Orthodontist Lahore",
+      "Dental Implants Lahore",
+      "Braces Lahore",
+      "Teeth Whitening Lahore",
+      "Cosmetic Dentistry",
+      "Pediatric Dentistry",
     ],
   },
 };

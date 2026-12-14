@@ -223,6 +223,14 @@
   border-radius: 30px;
 }
 
+/* DENTISTRY IMAGE WRAPPER */
+
+.dentalScene {
+  background: transparent !important;
+  border-radius: 0;
+  overflow: visible;
+}
+
 .threeScene canvas {
   display: block;
   width: 100% !important;

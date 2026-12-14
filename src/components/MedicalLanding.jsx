@@ -288,7 +288,11 @@ export default function MedicalLanding() {
             delay: 0.2,
           }}
         >
-          <div className={styles.threeScene}>
+          <div
+            className={`${styles.threeScene} ${
+              doctor.specialtyKey === "dentistry" ? styles.dentalScene : ""
+            }`}
+          >
             {doctor.specialtyKey === "dentistry" ? (
               <img
                 src="/images/dental-hero.png"
