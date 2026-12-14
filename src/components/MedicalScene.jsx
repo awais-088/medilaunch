@@ -11,202 +11,189 @@ import { Float, Sparkles, MeshDistortMaterial } from "@react-three/drei";
 // =========================================
 
 function DentalScannerModel() {
-  const scannerRef = useRef(null);
-  const beamRef = useRef(null);
-  const hologramRef = useRef(null);
-
-  const teeth = Array.from({ length: 13 }, (_, i) => {
-    const angle = (i / 12) * 2.5 - 1.25;
-
-    return {
-      x: Math.sin(angle) * 0.88,
-      y: -0.3 + Math.cos(angle) * 0.48,
-      rotation: -angle * 0.5,
-    };
-  });
+  const sceneRef = useRef(null);
+  const mirrorRef = useRef(null);
+  const wireToothRef = useRef(null);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
 
-    // Scanner gently moves while examining the teeth
-    if (scannerRef.current) {
-      scannerRef.current.rotation.z = 0.62 + Math.sin(t * 0.8) * 0.07;
-
-      scannerRef.current.position.y = 0.95 + Math.sin(t * 1.1) * 0.045;
+    if (sceneRef.current) {
+      sceneRef.current.rotation.y = Math.sin(t * 0.35) * 0.07;
     }
 
-    // Pulsing blue scanning beam
-    if (beamRef.current) {
-      beamRef.current.material.opacity = 0.25 + (Math.sin(t * 3) + 1) * 0.18;
+    if (mirrorRef.current) {
+      mirrorRef.current.rotation.z = Math.sin(t * 0.8) * 0.08;
+      mirrorRef.current.position.y = 0.02 + Math.sin(t) * 0.045;
     }
 
-    // Holographic dental scan gently floats
-    if (hologramRef.current) {
-      hologramRef.current.position.y = 1.15 + Math.sin(t * 1.2) * 0.06;
-
-      hologramRef.current.rotation.y = Math.sin(t * 0.45) * 0.08;
+    if (wireToothRef.current) {
+      wireToothRef.current.rotation.y = Math.sin(t * 0.5) * 0.12;
     }
   });
 
+  const toothMaterial = (
+    <meshPhysicalMaterial
+      color="#c8b8ff"
+      roughness={0.12}
+      metalness={0.12}
+      clearcoat={1}
+      clearcoatRoughness={0.04}
+      emissive="#5428e8"
+      emissiveIntensity={0.35}
+    />
+  );
+
   return (
-    <group scale={0.9}>
-      {/* DENTAL GUM ARCH */}
-      <mesh position={[0, -0.32, 0]} rotation={[0, 0, 0]}>
-        <torusGeometry args={[0.78, 0.16, 24, 100, Math.PI * 1.4]} />
-        <meshPhysicalMaterial
-          color="#e98f9f"
-          roughness={0.3}
-          clearcoat={0.65}
-        />
-      </mesh>
-
-      {/* REALISTIC DENTAL TEETH */}
-      {teeth.map((tooth, i) => (
-        <group
-          key={i}
-          position={[tooth.x, tooth.y, 0.16]}
-          rotation={[0, 0, tooth.rotation]}
-        >
-          <mesh scale={[0.135, 0.19, 0.14]}>
-            <sphereGeometry args={[1, 40, 32]} />
-            <meshPhysicalMaterial
-              color="#fffefa"
-              roughness={0.13}
-              metalness={0.02}
-              clearcoat={1}
-              clearcoatRoughness={0.08}
-            />
-          </mesh>
-
-          <mesh position={[0, -0.13, 0]} scale={[0.075, 0.13, 0.085]}>
-            <sphereGeometry args={[1, 32, 24]} />
-            <meshPhysicalMaterial
-              color="#f4f5ec"
-              roughness={0.2}
-              clearcoat={0.6}
-            />
-          </mesh>
-        </group>
-      ))}
-
-      {/* INTRAORAL SCANNER WAND */}
-      <group ref={scannerRef} position={[-1.05, 0.95, 0.55]}>
-        {/* Scanner handle */}
-        <mesh rotation={[0, 0, 0]}>
-          <cylinderGeometry args={[0.12, 0.17, 1.15, 40]} />
-          <meshPhysicalMaterial
-            color="#f5faff"
-            roughness={0.2}
-            metalness={0.22}
-            clearcoat={0.9}
-          />
+    <group ref={sceneRef} scale={0.88}>
+      {/* MAIN GLOWING TOOTH */}
+      <group position={[-1.0, 0.0, 0.1]}>
+        {/* Crown */}
+        <mesh position={[0, 0.25, 0]} scale={[0.68, 0.64, 0.43]}>
+          <sphereGeometry args={[1, 64, 64]} />
+          {toothMaterial}
         </mesh>
 
-        {/* Scanner tip */}
-        <mesh position={[0, -0.62, 0]}>
-          <cylinderGeometry args={[0.065, 0.09, 0.25, 32]} />
-          <meshStandardMaterial
-            color="#9cb5c8"
-            metalness={0.9}
-            roughness={0.18}
-          />
+        {/* Crown lobes */}
+        <mesh position={[-0.34, 0.43, 0]} scale={[0.34, 0.37, 0.38]}>
+          <sphereGeometry args={[1, 48, 48]} />
+          {toothMaterial}
         </mesh>
 
-        {/* Blue scanner light */}
-        <mesh position={[0, -0.77, 0]}>
-          <sphereGeometry args={[0.075, 24, 24]} />
-          <meshBasicMaterial color="#39eaff" />
+        <mesh position={[0.34, 0.43, 0]} scale={[0.34, 0.37, 0.38]}>
+          <sphereGeometry args={[1, 48, 48]} />
+          {toothMaterial}
+        </mesh>
+
+        {/* Tooth roots */}
+        <mesh position={[-0.27, -0.43, 0]} rotation={[0, 0, 0.13]}>
+          <coneGeometry args={[0.25, 0.95, 48]} />
+          {toothMaterial}
+        </mesh>
+
+        <mesh position={[0.27, -0.43, 0]} rotation={[0, 0, -0.13]}>
+          <coneGeometry args={[0.25, 0.95, 48]} />
+          {toothMaterial}
         </mesh>
 
         <pointLight
-          position={[0, -0.8, 0.1]}
-          color="#29dfff"
-          intensity={2}
-          distance={1.5}
+          position={[0, 0.2, 0.8]}
+          color="#a58aff"
+          intensity={2.5}
+          distance={2.8}
         />
-
-        {/* Scanner control button */}
-        <mesh position={[0, 0.25, 0.15]}>
-          <sphereGeometry args={[0.065, 24, 24]} />
-          <meshBasicMaterial color="#35d9ed" />
-        </mesh>
       </group>
 
-      {/* BLUE SCANNING BEAM */}
-      <mesh
-        ref={beamRef}
-        position={[-0.45, 0.25, 0.48]}
-        rotation={[0, 0, -0.18]}
+      {/* DENTAL MIRROR */}
+      <group
+        ref={mirrorRef}
+        position={[0.12, -0.05, 0.25]}
+        rotation={[0, 0, 0.3]}
       >
-        <planeGeometry args={[0.12, 0.8]} />
-        <meshBasicMaterial
-          color="#39eaff"
-          transparent
-          opacity={0.4}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* HOLOGRAPHIC DIGITAL SCAN SCREEN */}
-      <group ref={hologramRef} position={[1.12, 1.15, -0.15]}>
-        {/* Screen background */}
-        <mesh>
-          <planeGeometry args={[1.35, 0.95]} />
-          <meshBasicMaterial color="#063a65" transparent opacity={0.78} />
-        </mesh>
-
-        {/* Screen border */}
-        <mesh position={[0, 0, 0.015]}>
-          <planeGeometry args={[1.38, 0.98]} />
-          <meshBasicMaterial
-            color="#35cfff"
-            wireframe
-            transparent
-            opacity={0.75}
+        {/* Mirror handle */}
+        <mesh position={[0, -0.48, 0]}>
+          <cylinderGeometry args={[0.045, 0.055, 1.55, 32]} />
+          <meshPhysicalMaterial
+            color="#c9baff"
+            metalness={0.9}
+            roughness={0.12}
+            clearcoat={1}
+            emissive="#5938c9"
+            emissiveIntensity={0.3}
           />
         </mesh>
 
-        {/* Digital tooth model 1 */}
-        <group position={[-0.34, 0, 0.06]} scale={0.48}>
-          <mesh>
-            <sphereGeometry args={[0.5, 20, 16]} />
-            <meshBasicMaterial color="#59eaff" wireframe />
-          </mesh>
+        {/* Circular mirror frame */}
+        <mesh position={[0, 0.47, 0]}>
+          <torusGeometry args={[0.31, 0.055, 24, 64]} />
+          <meshPhysicalMaterial
+            color="#b9a5ff"
+            metalness={0.85}
+            roughness={0.12}
+            clearcoat={1}
+            emissive="#6d43ff"
+            emissiveIntensity={0.5}
+          />
+        </mesh>
 
-          <mesh position={[0, -0.48, 0]}>
-            <coneGeometry args={[0.23, 0.55, 16]} />
-            <meshBasicMaterial color="#59eaff" wireframe />
-          </mesh>
-        </group>
-
-        {/* Digital tooth model 2 */}
-        <group position={[0.34, 0, 0.06]} scale={0.48}>
-          <mesh>
-            <sphereGeometry args={[0.5, 20, 16]} />
-            <meshBasicMaterial color="#59eaff" wireframe />
-          </mesh>
-
-          <mesh position={[0, -0.48, 0]}>
-            <coneGeometry args={[0.23, 0.55, 16]} />
-            <meshBasicMaterial color="#59eaff" wireframe />
-          </mesh>
-        </group>
-
-        {/* Hologram top light */}
-        <mesh position={[-0.55, 0.4, 0.04]}>
-          <boxGeometry args={[0.16, 0.025, 0.01]} />
-          <meshBasicMaterial color="#62edff" />
+        {/* Reflective mirror surface */}
+        <mesh position={[0, 0.47, -0.025]}>
+          <circleGeometry args={[0.26, 64]} />
+          <meshPhysicalMaterial
+            color="#d7d0ff"
+            metalness={0.9}
+            roughness={0.08}
+            clearcoat={1}
+          />
         </mesh>
       </group>
 
-      {/* FLOATING SCAN PARTICLES */}
+      {/* DIGITAL WIREFRAME TOOTH */}
+      <group ref={wireToothRef} position={[1.08, 0.0, 0]}>
+        <mesh position={[0, 0.25, 0]} scale={[0.63, 0.62, 0.42]}>
+          <sphereGeometry args={[1, 24, 24]} />
+          <meshBasicMaterial
+            color="#368aff"
+            wireframe
+            transparent
+            opacity={0.9}
+          />
+        </mesh>
+
+        <mesh position={[-0.3, -0.42, 0]} rotation={[0, 0, 0.13]}>
+          <coneGeometry args={[0.24, 0.95, 24]} />
+          <meshBasicMaterial
+            color="#368aff"
+            wireframe
+            transparent
+            opacity={0.9}
+          />
+        </mesh>
+
+        <mesh position={[0.3, -0.42, 0]} rotation={[0, 0, -0.13]}>
+          <coneGeometry args={[0.24, 0.95, 24]} />
+          <meshBasicMaterial
+            color="#368aff"
+            wireframe
+            transparent
+            opacity={0.9}
+          />
+        </mesh>
+      </group>
+
+      {/* PURPLE ORBITAL GLOW */}
+      <mesh rotation={[1.2, 0.2, 0.25]}>
+        <torusGeometry args={[1.95, 0.012, 12, 120]} />
+        <meshBasicMaterial color="#9d70ff" transparent opacity={0.8} />
+      </mesh>
+
+      <mesh rotation={[0.9, 0.4, -0.2]}>
+        <torusGeometry args={[2.15, 0.008, 12, 120]} />
+        <meshBasicMaterial color="#416dff" transparent opacity={0.55} />
+      </mesh>
+
+      {/* PURPLE LIGHTING */}
+      <pointLight
+        position={[-1, 1, 2]}
+        color="#8b50ff"
+        intensity={4}
+        distance={5}
+      />
+
+      <pointLight
+        position={[1.5, 0, 1]}
+        color="#247bff"
+        intensity={3}
+        distance={4}
+      />
+
       <Sparkles
-        count={35}
-        scale={3.5}
+        count={65}
+        scale={4.5}
         size={2.5}
-        speed={0.5}
-        opacity={0.75}
-        color="#4beaff"
+        speed={0.4}
+        opacity={0.85}
+        color="#a98aff"
       />
     </group>
   );
