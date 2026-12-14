@@ -12,7 +12,7 @@
 // "dermatology"
 // "radiology"
 
-const activeSpecialtyKey = "radiology"; // Change this value to switch specialties
+const activeSpecialtyKey = "dentistry"; // Change this value to switch specialties
 
 // =========================================
 // SPECIALTY PRESETS
