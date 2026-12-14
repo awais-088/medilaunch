@@ -1169,47 +1169,54 @@
 
 /* DENTISTRY HERO ARTWORK */
 
+/* PREMIUM DENTISTRY HERO IMAGE */
+
 .dentalHeroImage {
   display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 540px;
+  width: 115%;
+  height: 115%;
+  max-height: 560px;
   object-fit: contain;
   object-position: center;
 
-  filter: drop-shadow(0 20px 35px rgba(86, 48, 220, 0.18));
-
+  /* Blend the purple artwork into the hero */
   -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    #000 52%,
-    rgba(0, 0, 0, 0.92) 68%,
+    ellipse 66% 64% at 50% 50%,
+    #000 42%,
+    rgba(0, 0, 0, 0.95) 58%,
+    rgba(0, 0, 0, 0.55) 78%,
     transparent 100%
   );
 
   mask-image: radial-gradient(
-    ellipse at center,
-    #000 52%,
-    rgba(0, 0, 0, 0.92) 68%,
+    ellipse 66% 64% at 50% 50%,
+    #000 42%,
+    rgba(0, 0, 0, 0.95) 58%,
+    rgba(0, 0, 0, 0.55) 78%,
     transparent 100%
   );
 
-  animation: dentalArtworkFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 15px 35px rgba(92, 55, 220, 0.2));
+
+  animation: dentalArtworkFloat 6s ease-in-out infinite;
 }
 
 @keyframes dentalArtworkFloat {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-9px) scale(1.015);
   }
 }
 
 @media (max-width: 768px) {
   .dentalHeroImage {
-    max-height: 370px;
+    width: 108%;
+    height: auto;
+    max-height: 390px;
   }
 }
 

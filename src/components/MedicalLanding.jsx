@@ -320,7 +320,10 @@ export default function MedicalLanding() {
               ease: "easeInOut",
             }}
           >
-            <SpecialtyIcon size={88} strokeWidth={1.1} />
+            {doctor.specialtyKey !== "dentistry" && (
+              // Keep your existing specialty icon container here
+              <SpecialtyIcon size={88} strokeWidth={1.1} />
+            )}
           </motion.div>
 
           {/* FLOATING CARD 1 */}
