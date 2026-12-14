@@ -10,6 +10,208 @@ import { Float, Sparkles, MeshDistortMaterial } from "@react-three/drei";
 // SPECIALTY 3D MODELS
 // =========================================
 
+function DentalScannerModel() {
+  const scannerRef = useRef(null);
+  const beamRef = useRef(null);
+  const hologramRef = useRef(null);
+
+  const teeth = Array.from({ length: 13 }, (_, i) => {
+    const angle = (i / 12) * 2.5 - 1.25;
+
+    return {
+      x: Math.sin(angle) * 0.88,
+      y: -0.3 + Math.cos(angle) * 0.48,
+      rotation: -angle * 0.5,
+    };
+  });
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+
+    // Scanner gently moves while examining the teeth
+    if (scannerRef.current) {
+      scannerRef.current.rotation.z = 0.62 + Math.sin(t * 0.8) * 0.07;
+
+      scannerRef.current.position.y = 0.95 + Math.sin(t * 1.1) * 0.045;
+    }
+
+    // Pulsing blue scanning beam
+    if (beamRef.current) {
+      beamRef.current.material.opacity = 0.25 + (Math.sin(t * 3) + 1) * 0.18;
+    }
+
+    // Holographic dental scan gently floats
+    if (hologramRef.current) {
+      hologramRef.current.position.y = 1.15 + Math.sin(t * 1.2) * 0.06;
+
+      hologramRef.current.rotation.y = Math.sin(t * 0.45) * 0.08;
+    }
+  });
+
+  return (
+    <group scale={0.9}>
+      {/* DENTAL GUM ARCH */}
+      <mesh position={[0, -0.32, 0]} rotation={[0, 0, 0]}>
+        <torusGeometry args={[0.78, 0.16, 24, 100, Math.PI * 1.4]} />
+        <meshPhysicalMaterial
+          color="#e98f9f"
+          roughness={0.3}
+          clearcoat={0.65}
+        />
+      </mesh>
+
+      {/* REALISTIC DENTAL TEETH */}
+      {teeth.map((tooth, i) => (
+        <group
+          key={i}
+          position={[tooth.x, tooth.y, 0.16]}
+          rotation={[0, 0, tooth.rotation]}
+        >
+          <mesh scale={[0.135, 0.19, 0.14]}>
+            <sphereGeometry args={[1, 40, 32]} />
+            <meshPhysicalMaterial
+              color="#fffefa"
+              roughness={0.13}
+              metalness={0.02}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+            />
+          </mesh>
+
+          <mesh position={[0, -0.13, 0]} scale={[0.075, 0.13, 0.085]}>
+            <sphereGeometry args={[1, 32, 24]} />
+            <meshPhysicalMaterial
+              color="#f4f5ec"
+              roughness={0.2}
+              clearcoat={0.6}
+            />
+          </mesh>
+        </group>
+      ))}
+
+      {/* INTRAORAL SCANNER WAND */}
+      <group ref={scannerRef} position={[-1.05, 0.95, 0.55]}>
+        {/* Scanner handle */}
+        <mesh rotation={[0, 0, 0]}>
+          <cylinderGeometry args={[0.12, 0.17, 1.15, 40]} />
+          <meshPhysicalMaterial
+            color="#f5faff"
+            roughness={0.2}
+            metalness={0.22}
+            clearcoat={0.9}
+          />
+        </mesh>
+
+        {/* Scanner tip */}
+        <mesh position={[0, -0.62, 0]}>
+          <cylinderGeometry args={[0.065, 0.09, 0.25, 32]} />
+          <meshStandardMaterial
+            color="#9cb5c8"
+            metalness={0.9}
+            roughness={0.18}
+          />
+        </mesh>
+
+        {/* Blue scanner light */}
+        <mesh position={[0, -0.77, 0]}>
+          <sphereGeometry args={[0.075, 24, 24]} />
+          <meshBasicMaterial color="#39eaff" />
+        </mesh>
+
+        <pointLight
+          position={[0, -0.8, 0.1]}
+          color="#29dfff"
+          intensity={2}
+          distance={1.5}
+        />
+
+        {/* Scanner control button */}
+        <mesh position={[0, 0.25, 0.15]}>
+          <sphereGeometry args={[0.065, 24, 24]} />
+          <meshBasicMaterial color="#35d9ed" />
+        </mesh>
+      </group>
+
+      {/* BLUE SCANNING BEAM */}
+      <mesh
+        ref={beamRef}
+        position={[-0.45, 0.25, 0.48]}
+        rotation={[0, 0, -0.18]}
+      >
+        <planeGeometry args={[0.12, 0.8]} />
+        <meshBasicMaterial
+          color="#39eaff"
+          transparent
+          opacity={0.4}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* HOLOGRAPHIC DIGITAL SCAN SCREEN */}
+      <group ref={hologramRef} position={[1.12, 1.15, -0.15]}>
+        {/* Screen background */}
+        <mesh>
+          <planeGeometry args={[1.35, 0.95]} />
+          <meshBasicMaterial color="#063a65" transparent opacity={0.78} />
+        </mesh>
+
+        {/* Screen border */}
+        <mesh position={[0, 0, 0.015]}>
+          <planeGeometry args={[1.38, 0.98]} />
+          <meshBasicMaterial
+            color="#35cfff"
+            wireframe
+            transparent
+            opacity={0.75}
+          />
+        </mesh>
+
+        {/* Digital tooth model 1 */}
+        <group position={[-0.34, 0, 0.06]} scale={0.48}>
+          <mesh>
+            <sphereGeometry args={[0.5, 20, 16]} />
+            <meshBasicMaterial color="#59eaff" wireframe />
+          </mesh>
+
+          <mesh position={[0, -0.48, 0]}>
+            <coneGeometry args={[0.23, 0.55, 16]} />
+            <meshBasicMaterial color="#59eaff" wireframe />
+          </mesh>
+        </group>
+
+        {/* Digital tooth model 2 */}
+        <group position={[0.34, 0, 0.06]} scale={0.48}>
+          <mesh>
+            <sphereGeometry args={[0.5, 20, 16]} />
+            <meshBasicMaterial color="#59eaff" wireframe />
+          </mesh>
+
+          <mesh position={[0, -0.48, 0]}>
+            <coneGeometry args={[0.23, 0.55, 16]} />
+            <meshBasicMaterial color="#59eaff" wireframe />
+          </mesh>
+        </group>
+
+        {/* Hologram top light */}
+        <mesh position={[-0.55, 0.4, 0.04]}>
+          <boxGeometry args={[0.16, 0.025, 0.01]} />
+          <meshBasicMaterial color="#62edff" />
+        </mesh>
+      </group>
+
+      {/* FLOATING SCAN PARTICLES */}
+      <Sparkles
+        count={35}
+        scale={3.5}
+        size={2.5}
+        speed={0.5}
+        opacity={0.75}
+        color="#4beaff"
+      />
+    </group>
+  );
+}
+
 function SpecialtyModel({ specialty, color }) {
   const material = (
     <meshStandardMaterial
@@ -51,127 +253,7 @@ function SpecialtyModel({ specialty, color }) {
     // TOOTH — DENTISTRY
 
     case "dentistry":
-      return (
-        <group scale={1.15}>
-          {/* BACKGROUND HOLOGRAPHIC ORBITS */}
-          <mesh rotation={[0.8, 0.3, 0.5]}>
-            <torusGeometry args={[1.45, 0.012, 12, 100]} />
-            <meshBasicMaterial color="#36d9cf" transparent opacity={0.65} />
-          </mesh>
-
-          <mesh rotation={[1.1, 0.8, -0.4]}>
-            <torusGeometry args={[1.7, 0.009, 12, 100]} />
-            <meshBasicMaterial color="#8de9f0" transparent opacity={0.45} />
-          </mesh>
-
-          {/* SOFT GUM BASE */}
-          <mesh position={[0, -0.42, -0.12]} scale={[0.76, 0.24, 0.42]}>
-            <sphereGeometry args={[1, 48, 32]} />
-            <meshPhysicalMaterial
-              color="#e99caa"
-              roughness={0.32}
-              metalness={0.05}
-              clearcoat={0.5}
-            />
-          </mesh>
-
-          {/* MAIN TOOTH CROWN */}
-          <group position={[0, 0.12, 0]}>
-            {/* CENTRAL CROWN */}
-            <mesh scale={[0.56, 0.49, 0.43]}>
-              <sphereGeometry args={[1, 64, 48]} />
-              <meshPhysicalMaterial
-                color="#fffefa"
-                roughness={0.12}
-                metalness={0.02}
-                clearcoat={1}
-                clearcoatRoughness={0.08}
-              />
-            </mesh>
-
-            {/* LEFT CROWN LOBE */}
-            <mesh position={[-0.31, 0.15, 0]} scale={[0.27, 0.32, 0.35]}>
-              <sphereGeometry args={[1, 40, 32]} />
-              <meshPhysicalMaterial
-                color="#ffffff"
-                roughness={0.13}
-                clearcoat={1}
-              />
-            </mesh>
-
-            {/* RIGHT CROWN LOBE */}
-            <mesh position={[0.31, 0.15, 0]} scale={[0.27, 0.32, 0.35]}>
-              <sphereGeometry args={[1, 40, 32]} />
-              <meshPhysicalMaterial
-                color="#ffffff"
-                roughness={0.13}
-                clearcoat={1}
-              />
-            </mesh>
-
-            {/* LEFT TOOTH ROOT */}
-            <mesh position={[-0.22, -0.65, 0]} rotation={[0, 0, -0.12]}>
-              <cylinderGeometry args={[0.045, 0.17, 0.75, 40]} />
-              <meshPhysicalMaterial
-                color="#f5f7ef"
-                roughness={0.2}
-                clearcoat={0.8}
-              />
-            </mesh>
-
-            {/* RIGHT TOOTH ROOT */}
-            <mesh position={[0.22, -0.65, 0]} rotation={[0, 0, 0.12]}>
-              <cylinderGeometry args={[0.045, 0.17, 0.75, 40]} />
-              <meshPhysicalMaterial
-                color="#f5f7ef"
-                roughness={0.2}
-                clearcoat={0.8}
-              />
-            </mesh>
-          </group>
-
-          {/* DENTAL MIRROR */}
-          <group position={[0.9, 0.55, 0.15]} rotation={[0.2, 0.2, -0.55]}>
-            <mesh position={[0, -0.28, 0]}>
-              <cylinderGeometry args={[0.025, 0.025, 0.58, 20]} />
-              <meshStandardMaterial
-                color="#9debf0"
-                metalness={0.95}
-                roughness={0.12}
-              />
-            </mesh>
-
-            <mesh position={[0, 0.06, 0]}>
-              <sphereGeometry args={[0.15, 32, 32]} />
-              <meshPhysicalMaterial
-                color="#bdfaff"
-                metalness={0.95}
-                roughness={0.08}
-                clearcoat={1}
-              />
-            </mesh>
-
-            <mesh position={[0, 0.06, 0.025]}>
-              <circleGeometry args={[0.105, 40]} />
-              <meshBasicMaterial color="#d9ffff" />
-            </mesh>
-          </group>
-
-          {/* SMALL HOLOGRAPHIC SCAN POINTS */}
-          {Array.from({ length: 12 }).map((_, i) => {
-            const angle = (i / 12) * Math.PI * 2;
-            return (
-              <mesh
-                key={i}
-                position={[Math.cos(angle) * 1.05, Math.sin(angle) * 0.95, 0.1]}
-              >
-                <sphereGeometry args={[0.025, 12, 12]} />
-                <meshBasicMaterial color="#49ded7" transparent opacity={0.8} />
-              </mesh>
-            );
-          })}
-        </group>
-      );
+      return <DentalScannerModel />;
 
     // STOMACH — GASTROENTEROLOGY
     case "gastroenterology":
