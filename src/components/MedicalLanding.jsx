@@ -288,11 +288,21 @@ export default function MedicalLanding() {
             delay: 0.2,
           }}
         >
-          <MedicalScene
-            className={styles.threeScene}
-            specialty={doctor.specialtyKey}
-            color={theme.secondary}
-          />
+          <div className={styles.threeScene}>
+            {doctor.specialtyKey === "dentistry" ? (
+              <img
+                src="/images/dental-hero.png"
+                alt="Premium dental illustration featuring a tooth, dental mirror and digital tooth scan"
+                className={styles.dentalHeroImage}
+              />
+            ) : (
+              <MedicalScene
+                className={styles.threeScene}
+                specialty={doctor.specialtyKey}
+                color={theme.secondary}
+              />
+            )}
+          </div>
 
           <motion.div
             className={styles.sceneIcon}
