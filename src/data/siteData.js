@@ -804,31 +804,26 @@ const activeSpecialty =
 // =========================================
 
 const doctor = {
-  name: "Dr. Saad Naveed",
+  name: "Dr. Momina Amjad",
 
-  designation: "Dentist & Orthodontist",
+  designation: "Dental Surgeon",
 
-  specialty: "Dentistry, Orthodontics & Aesthetic Dentistry",
+  specialty: "General & Cosmetic Dentistry",
 
   specialtyKey: activeSpecialtyKey,
 
   description:
-    "Providing patient-focused dental care, orthodontic treatments and smile enhancement services at Dental Works & Aesthetics.",
+    "Patient-focused dental care with an emphasis on comfort, oral health and personalized treatment guidance.",
 
-  experience: "Professional dental care",
+  experience: "",
 
-  qualifications: [
-    "BDS",
-    "MCPS – Orthodontics",
-    "Certified in Dental Implants",
-    "Advanced Aesthetic Dentistry Training",
-  ],
+  qualifications: ["BDS"],
 
   languages: ["English", "Urdu"],
 
   image: "",
 
-  profileLabel: "DENTAL CARE PROFESSIONAL",
+  profileLabel: "DENTAL CONSULTANT",
 };
 
 // =========================================
@@ -836,7 +831,7 @@ const doctor = {
 // =========================================
 
 const clinic = {
-  name: "Dental Works & Aesthetics",
+  name: "Dr. Momina Amjad Dental Consultant",
 
   address:
     "Shop No. 14–15, C Block, Bank Square Market, Model Town, Lahore, 54000, Pakistan",
@@ -865,7 +860,7 @@ const clinic = {
 // =========================================
 
 const siteData = {
-  brandName: "Dental Works & Aesthetics",
+  brandName: "Dr. Momina Amjad Dental Consultant",
   doctor,
 
   clinic,
@@ -885,16 +880,16 @@ const siteData = {
   },
 
   profile: {
-    eyebrow: "MEET OUR DENTAL TEAM",
+    eyebrow: "MEET YOUR DENTAL CONSULTANT",
 
-    heading: "Creating healthier",
+    heading: "Personalized dental care",
 
-    highlight: "smiles with confidence.",
+    highlight: "for confident smiles.",
 
     description:
-      "Discover personalized dental, orthodontic and aesthetic care in a welcoming environment for patients of all ages.",
+      "Get to know Dr. Momina Amjad and explore patient-focused dental care, treatment options and guidance for your oral health.",
 
-    cardLabel: "OUR DENTAL PROFESSIONAL",
+    cardLabel: "YOUR DENTAL CONSULTANT",
   },
 
   services: activeSpecialty.services,
@@ -934,21 +929,22 @@ const siteData = {
   },
 
   seo: {
-    title: "Dental Works & Aesthetics | Dentist in Lahore",
+    title: "Dr. Momina Amjad | Dental Consultant in Lahore",
 
     description:
-      "Explore dental care, braces, clear aligners, implants, cosmetic dentistry and facial aesthetic services at Dental Works & Aesthetics in Lahore.",
+      "Explore dental consultation and treatment options with Dr. Momina Amjad in Lahore. Contact the clinic for appointment information.",
 
     keywords: [
-      "Dental Works & Aesthetics",
+      "Dr Momina Amjad",
       "Dentist in Lahore",
+      "Dental Consultant Lahore",
       "Dental Clinic Lahore",
-      "Orthodontist Lahore",
-      "Dental Implants Lahore",
-      "Braces Lahore",
-      "Teeth Whitening Lahore",
+      "General Dentistry",
       "Cosmetic Dentistry",
-      "Pediatric Dentistry",
+      "Root Canal Treatment",
+      "Dental Implants",
+      "Teeth Whitening",
+      "Scaling and Polishing",
     ],
   },
 };
