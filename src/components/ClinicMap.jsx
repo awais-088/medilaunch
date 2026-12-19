@@ -8,11 +8,9 @@ export default function ClinicMap({ clinic, theme }) {
     clinic.mapEmbedUrl ||
     `https://www.google.com/maps?q=${encodeURIComponent(location)}&output=embed`;
 
-  const directionsUrl =
-    clinic.mapUrl ||
-    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-      location,
-    )}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    location,
+  )}`;
 
   return (
     <section

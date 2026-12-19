@@ -804,26 +804,26 @@ const activeSpecialty =
 // =========================================
 
 const doctor = {
-  name: "Dr. Momina Amjad",
+  name: " Aslam Dental Clinic",
 
-  designation: "Dental Surgeon",
+  designation: "Dental Care Team",
 
-  specialty: "General & Cosmetic Dentistry",
+  specialty: "General Dentistry",
 
   specialtyKey: activeSpecialtyKey,
 
   description:
-    "Patient-focused dental care with an emphasis on comfort, oral health and personalized treatment guidance.",
+    "Patient-focused dental care and oral health guidance at New Aslam Dental Clinic, Branch 2, Lahore.",
 
   experience: "",
 
-  qualifications: ["BDS"],
+  qualifications: [],
 
   languages: ["English", "Urdu"],
 
   image: "",
 
-  profileLabel: "DENTAL CONSULTANT",
+  profileLabel: "OUR DENTAL CARE TEAM",
 };
 
 // =========================================
@@ -831,28 +831,25 @@ const doctor = {
 // =========================================
 
 const clinic = {
-  name: "Dr. Momina Amjad Dental Consultant",
+  name: "New Aslam Dental Clinic - Branch 2",
 
-  address:
-    "Shop No. 14–15, C Block, Bank Square Market, Model Town, Lahore, 54000, Pakistan",
+  address: "Moh. Eid gah, Rajba Road, Salamatpura, Lahore, 53500, Pakistan",
 
-  timings: "Monday – Saturday | 4:00 PM – 9:00 PM | Sunday Closed",
+  timings: "Monday – Saturday | 6:00 PM – 10:00 PM",
 
-  // Provisional number from the Google Maps business listing.
-  // Confirm with the clinic before publishing.
-  phone: "+923249400054",
+  phone: "+923106749000",
 
-  email: "dentalworkslahore@gmail.com",
+  email: "",
 
-  whatsapp: "923249400054",
+  whatsapp: "923106749000",
 
   mapQuery:
-    "Dental Works & Aesthetics, Shop No. 14–15, C Block, Bank Square Market, Model Town, Lahore, Pakistan",
+    "New Aslam Dental Clinic Branch 2, Moh. Eid gah, Rajba Road, Salamatpura, Lahore, Pakistan",
 
   mapEmbedUrl: "",
 
   mapUrl:
-    "https://www.google.com/maps/place/Dental+Works+and+Aesthetics/@31.488081,74.2546562,9750m/data=!3m1!1e3!4m9!1m2!2m1!1sdentist+in+lahore!3m5!1s0x391904117f05d647:0xaf432cfdbe369de1!8m2!3d31.4880808!4d74.3267537",
+    "https://www.google.com/maps/place/New+Aslam+Dental+clinic+branch+2/@31.5853258,74.2723676,19252m/data=!3m1!1e3!4m10!1m2!2m1!1sdental+clinic+in+lahore!3m6!1s0x39191301e745023f:0x2a6378621a4320d3!8m2!3d31.5853258!4d74.4166789!15sChdkZW50YWwgY2xpbmljIGluIGxhaG9yZZIBB2RlbnRpc3TgAQA!16s%2Fg%2F11z4vwrks1",
 };
 
 // =========================================
@@ -860,7 +857,7 @@ const clinic = {
 // =========================================
 
 const siteData = {
-  brandName: "Dr. Momina Amjad Dental Consultant",
+  brandName: "New Aslam Dental Clinic",
   doctor,
 
   clinic,
@@ -880,16 +877,16 @@ const siteData = {
   },
 
   profile: {
-    eyebrow: "MEET YOUR DENTAL CONSULTANT",
+    eyebrow: "MEET OUR DENTAL CARE TEAM",
 
-    heading: "Personalized dental care",
+    heading: "Care for your smile",
 
-    highlight: "for confident smiles.",
+    highlight: "starts here.",
 
     description:
-      "Get to know Dr. Momina Amjad and explore patient-focused dental care, treatment options and guidance for your oral health.",
+      "Discover patient-focused dental care and oral health guidance at New Aslam Dental Clinic, Branch 2, Lahore.",
 
-    cardLabel: "YOUR DENTAL CONSULTANT",
+    cardLabel: "OUR DENTAL CARE TEAM",
   },
 
   services: activeSpecialty.services,
@@ -904,14 +901,14 @@ const siteData = {
   },
 
   contact: {
-    eyebrow: "LET'S CONNECT",
+    eyebrow: "GET IN TOUCH",
 
-    heading: "Your next step towards",
+    heading: "Let's care for",
 
-    highlight: "better care.",
+    highlight: "your smile.",
 
     description:
-      "Contact our clinic to ask questions or request an appointment.",
+      "Contact New Aslam Dental Clinic, Branch 2, to ask about services and arrange your visit.",
 
     button: "Request an Appointment",
   },
@@ -929,22 +926,19 @@ const siteData = {
   },
 
   seo: {
-    title: "Dr. Momina Amjad | Dental Consultant in Lahore",
+    title: "New Aslam Dental Clinic Branch 2 | Dentist in Lahore",
 
     description:
-      "Explore dental consultation and treatment options with Dr. Momina Amjad in Lahore. Contact the clinic for appointment information.",
+      "Contact New Aslam Dental Clinic, Branch 2, in Salamatpura, Lahore for dental consultation and oral healthcare information.",
 
     keywords: [
-      "Dr Momina Amjad",
-      "Dentist in Lahore",
-      "Dental Consultant Lahore",
-      "Dental Clinic Lahore",
-      "General Dentistry",
-      "Cosmetic Dentistry",
-      "Root Canal Treatment",
-      "Dental Implants",
-      "Teeth Whitening",
-      "Scaling and Polishing",
+      "New Aslam Dental Clinic",
+      "New Aslam Dental Clinic Branch 2",
+      "Dentist in Salamatpura",
+      "Dental Clinic in Lahore",
+      "Dentist Rajba Road",
+      "Dental Consultation Lahore",
+      "Oral Healthcare Lahore",
     ],
   },
 };
